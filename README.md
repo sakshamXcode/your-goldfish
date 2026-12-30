@@ -16,6 +16,25 @@
 - **Chat and notifications**, so the plan does not get lost in another app.
 - **No idea tonight?** The generator spins and picks a date for you.
 
+## How it works
+
+An idea becomes a plan only when both of you say yes.
+
+<a href=".github/flow.svg"><picture><source media="(max-width: 600px)" srcset=".github/flow-phone.svg"><img src=".github/flow.svg" width="100%" alt="How Your Goldfish works: Connect two, then Save an idea, then Reads the link, then Keeps it, then Your partner sees it, then Two votes, then It is a plan, then It is a memory"></picture></a>
+
+<details><summary>The same steps in words, with the files that do them</summary>
+
+1. **Connect two.** Sign in by email, then swap an 8-letter code. <sub>server</sub> [`invites.js`](server/api/invites.js)
+2. **Save an idea.** A thought, a place or a link. <sub>you</sub> [`AddIdea.jsx`](frontend/src/pages/AddIdea.jsx)
+3. **Reads the link.** Finds its title and picture. <sub>server</sub> [`preview.js`](server/api/preview.js)
+4. **Keeps it.** Supabase, a Postgres database. <sub>data</sub> [`ideas.js`](server/api/ideas.js)
+5. **Your partner sees it.** Live, without a reload. <sub>Partner</sub> [`useIdeas.js`](frontend/src/features/ideas/useIdeas.js)
+6. **Two votes.** Yes and yes, or it stays an idea. <sub>check</sub> [`ideas.js`](server/api/ideas.js)
+7. **It is a plan.** Both said yes: top of your list. <sub>screen</sub> [`Home.jsx`](frontend/src/pages/Home.jsx)
+8. **It is a memory.** Done, and kept on a timeline. <sub>data</sub> [`timeline.js`](server/api/timeline.js)
+
+</details>
+
 ## How it is built
 
 | Part | Tools |
